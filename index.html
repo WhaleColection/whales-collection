@@ -7,11 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --ocean:#030d1a;--deep:#050f22;--surface:#071629;
-  --glow:#00d4ff;--gold:#f0c040;--text:#e8f4ff;--muted:#7aa5c8;
-  --card:rgba(0,30,60,0.7);--border:rgba(0,212,255,0.2);
-}
+:root{--ocean:#030d1a;--glow:#00d4ff;--gold:#f0c040;--text:#e8f4ff;--muted:#7aa5c8;--card:rgba(0,30,60,0.7);--border:rgba(0,212,255,0.2)}
 html{scroll-behavior:smooth}
 body{font-family:'Space Mono',monospace;background:var(--ocean);color:var(--text);overflow-x:hidden}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(3,13,26,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
@@ -56,24 +52,22 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .nft-filters{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:2rem}
 .filter-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.7rem;padding:0.4rem 1rem;border-radius:20px;cursor:pointer;transition:all 0.2s;text-transform:uppercase;letter-spacing:1px}
 .filter-btn.active,.filter-btn:hover{border-color:var(--glow);color:var(--glow)}
-.nft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem}
-.nft-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:transform 0.2s,border-color 0.2s;cursor:pointer}
-.nft-card:hover{transform:translateY(-5px);border-color:var(--glow)}
-.nft-card.rare{border-color:rgba(240,192,64,0.4)}
-.nft-card.epic{border-color:rgba(192,132,252,0.4)}
-.nft-card.legendary{border-color:rgba(255,107,53,0.4)}
-.nft-art{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden}
-.nft-rarity-badge{position:absolute;top:8px;right:8px;font-size:0.55rem;letter-spacing:1px;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700}
-.badge-common{background:rgba(122,165,200,0.2);color:#7aa5c8}
-.badge-rare{background:rgba(240,192,64,0.2);color:#f0c040}
-.badge-epic{background:rgba(192,132,252,0.2);color:#c084fc}
-.badge-legendary{background:rgba(255,107,53,0.25);color:#ff6b35}
-.nft-info{padding:0.9rem}
-.nft-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;margin-bottom:0.3rem}
-.nft-traits{font-size:0.65rem;color:var(--muted);line-height:1.6}
-.nft-price{display:flex;justify-content:space-between;align-items:center;margin-top:0.7rem;padding-top:0.7rem;border-top:1px solid var(--border)}
-.nft-sol{font-family:'Syne',sans-serif;font-size:0.8rem;color:var(--gold)}
-.nft-id{font-size:0.6rem;color:var(--muted)}
+.nft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.2rem}
+.nft-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform 0.2s,border-color 0.2s;cursor:pointer}
+.nft-card:hover{transform:translateY(-5px)}
+.nft-card.legendary{border-color:rgba(240,192,64,0.6)}
+.nft-card.epic{border-color:rgba(192,132,252,0.5)}
+.nft-card.rare{border-color:rgba(0,212,255,0.45)}
+.nft-info{padding:0.75rem}
+.nft-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;color:#fff;margin-bottom:0.2rem}
+.nft-traits{font-size:0.6rem;color:var(--muted);line-height:1.5}
+.nft-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid var(--border)}
+.nft-price{font-size:0.75rem;color:var(--gold);font-weight:700}
+.nft-badge{font-size:0.5rem;padding:0.15rem 0.5rem;border-radius:8px;text-transform:uppercase;letter-spacing:1px}
+.badge-common{background:rgba(122,165,200,0.15);color:#7aa5c8}
+.badge-rare{background:rgba(0,212,255,0.15);color:#00d4ff}
+.badge-epic{background:rgba(192,132,252,0.15);color:#c084fc}
+.badge-legendary{background:rgba(240,192,64,0.15);color:#f0c040}
 .traits-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:2rem}
 .trait-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.5rem 1rem;text-align:center;transition:border-color 0.2s,transform 0.2s}
 .trait-card:hover{border-color:var(--glow);transform:translateY(-3px)}
@@ -111,8 +105,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .mint-bar-fill{width:3%;height:100%;background:linear-gradient(90deg,var(--glow),var(--gold));border-radius:3px}
 .mint-nums{font-size:0.72rem;color:var(--muted);display:flex;justify-content:space-between;max-width:380px;margin:0 auto 1.5rem}
 .mint-price-big{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--gold);margin:1rem 0 0.3rem}
-.btn-mint-big{display:inline-block;margin-top:1.5rem;background:var(--glow);color:#030d1a;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;letter-spacing:2px;padding:1.1rem 3.5rem;border:none;border-radius:4px;cursor:pointer;transition:all 0.2s;box-shadow:0 0 40px rgba(0,212,255,0.25)}
-.btn-mint-big:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(0,212,255,0.45)}
+.btn-mint-big{display:inline-block;margin-top:1.5rem;background:var(--glow);color:#030d1a;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;letter-spacing:2px;padding:1.1rem 3.5rem;border:none;border-radius:4px;cursor:pointer;transition:all 0.2s}
+.btn-mint-big:hover{transform:translateY(-2px)}
 footer{border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;color:var(--muted);font-size:0.72rem}
 .logo-f{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--glow);margin-bottom:0.8rem}
 .footer-links{display:flex;gap:2rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
@@ -139,8 +133,8 @@ footer{border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;
 <div class="page active" id="page-home">
   <div class="hero">
     <div class="ocean-bg"></div>
-    <div class="hero-tag">Solana NFT Collection</div>
     <div class="whale-hero">🐋</div>
+    <div class="hero-tag">Solana NFT Collection</div>
     <h1>Whales<br><span>Collection</span></h1>
     <p>1,000 hand-crafted Whales dominating the bull markets. 100 new NFTs drop every 50k of market cap. Own the ocean — earn forever.</p>
     <div class="hero-stats">
@@ -180,7 +174,7 @@ footer{border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;
   <div class="section" style="max-width:1200px">
     <div class="section-tag">Genesis Drop — 30 NFTs</div>
     <div class="section-title">The first Whales</div>
-    <div class="section-sub">30 genesis pieces, hand-crafted. Each one unique. The rarer, the deeper the ocean.</div>
+    <div class="section-sub">30 genesis pieces, each with unique traits, accessories and expressions.</div>
     <div class="nft-filters">
       <button class="filter-btn active" onclick="filterNFT('all',this)">All (30)</button>
       <button class="filter-btn" onclick="filterNFT('common',this)">Common</button>
@@ -216,11 +210,11 @@ footer{border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;
     <div class="section-tag">Roadmap</div>
     <div class="section-title">The journey ahead</div>
     <div class="roadmap">
-      <div class="phase"><div class="phase-dot done">1</div><div><div class="phase-label">Phase 1 — Genesis</div><div class="phase-title">Launch & Genesis Mint</div><div class="phase-desc">Token launch on pump.fun. 30 genesis Whales minted. Community building starts. $WHALE token distributed to early holders.</div></div></div>
-      <div class="phase"><div class="phase-dot active">2</div><div><div class="phase-label">Phase 2 — 50K Mcap</div><div class="phase-title">First Drop + Revenue Share</div><div class="phase-desc">100 new Whales drop at 50K mcap. Staking goes live. Hold NFT + $WHALE to earn protocol fees forever.</div></div></div>
-      <div class="phase"><div class="phase-dot upcoming">3</div><div><div class="phase-label">Phase 3 — 100K Mcap</div><div class="phase-title">Second Drop + DAO</div><div class="phase-desc">100 new Whales. On-chain governance launches. Holders vote on treasury, partnerships and future drops.</div></div></div>
-      <div class="phase"><div class="phase-dot upcoming">4</div><div><div class="phase-label">Phase 4 — 200K Mcap</div><div class="phase-title">Alpha Access</div><div class="phase-desc">Private trading signals, market analysis and alpha channels. Whale holders get the real bull market edge.</div></div></div>
-      <div class="phase"><div class="phase-dot upcoming">5</div><div><div class="phase-label">Phase 5 — 500K+ Mcap</div><div class="phase-title">Full Ecosystem</div><div class="phase-desc">Full 1,000 collection live. Partnerships with major Solana protocols. The biggest whale community in DeFi.</div></div></div>
+      <div class="phase"><div class="phase-dot done">1</div><div><div class="phase-label">Phase 1 — Genesis</div><div class="phase-title">Launch & Genesis Mint</div><div class="phase-desc">Token launch on pump.fun. 30 genesis Whales minted. $WHALE token distributed to early holders.</div></div></div>
+      <div class="phase"><div class="phase-dot active">2</div><div><div class="phase-label">Phase 2 — 50K Mcap</div><div class="phase-title">First Drop + Revenue Share</div><div class="phase-desc">100 new Whales drop. Staking goes live. Hold NFT + $WHALE to earn protocol fees forever.</div></div></div>
+      <div class="phase"><div class="phase-dot upcoming">3</div><div><div class="phase-label">Phase 3 — 100K Mcap</div><div class="phase-title">Second Drop + DAO</div><div class="phase-desc">100 new Whales. On-chain governance. Holders vote on treasury and future drops.</div></div></div>
+      <div class="phase"><div class="phase-dot upcoming">4</div><div><div class="phase-label">Phase 4 — 200K Mcap</div><div class="phase-title">Alpha Access</div><div class="phase-desc">Private trading signals and alpha channels exclusive to Whale holders.</div></div></div>
+      <div class="phase"><div class="phase-dot upcoming">5</div><div><div class="phase-label">Phase 5 — 500K+ Mcap</div><div class="phase-title">Full Ecosystem</div><div class="phase-desc">Full 1,000 collection live. Major Solana protocol partnerships.</div></div></div>
     </div>
   </div>
 </div>
@@ -282,69 +276,158 @@ footer{border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;
 
 <script>
 const WHALES=[
-  {id:1,name:"Alpha Whale",rarity:"legendary",bgColor:"linear-gradient(135deg,#001a3a,#002855)",price:"2.5 SOL",traits:"Body: Cobalt King · Eyes: Dominant · Aura: Legendary"},
-  {id:2,name:"Deep Blue",rarity:"epic",bgColor:"linear-gradient(135deg,#0a0a2e,#1e3a8a)",price:"1.2 SOL",traits:"Body: Ocean Blue · Eyes: Ice · Hat: Top Hat"},
-  {id:3,name:"Golden Tide",rarity:"legendary",bgColor:"linear-gradient(135deg,#1a1200,#3d2800)",price:"3.0 SOL",traits:"Body: Gold Rush · Eyes: Fortune · Acc: Thunder"},
-  {id:4,name:"Mystic Depth",rarity:"epic",bgColor:"linear-gradient(135deg,#1a0030,#2d1060)",price:"1.0 SOL",traits:"Body: Violet Deep · Eyes: Mystic · Hat: Moon"},
-  {id:5,name:"Arctic Surge",rarity:"rare",bgColor:"linear-gradient(135deg,#001522,#002233)",price:"0.8 SOL",traits:"Body: Arctic White · Eyes: Frost · Hat: Summit"},
-  {id:6,name:"Ember Whale",rarity:"epic",bgColor:"linear-gradient(135deg,#1a0800,#3d1000)",price:"1.1 SOL",traits:"Body: Magma Red · Eyes: Inferno · Hat: Volcano"},
-  {id:7,name:"Tide Breaker",rarity:"rare",bgColor:"linear-gradient(135deg,#001a10,#002d1a)",price:"0.75 SOL",traits:"Body: Emerald · Eyes: Nature · Acc: Sprout"},
-  {id:8,name:"Neon Flash",rarity:"rare",bgColor:"linear-gradient(135deg,#0a001a,#001a2d)",price:"0.7 SOL",traits:"Body: Cyber Teal · Eyes: Electric · Hat: Signal"},
-  {id:9,name:"Shadow King",rarity:"rare",bgColor:"linear-gradient(135deg,#0a0a0a,#1a1a1a)",price:"0.8 SOL",traits:"Body: Obsidian · Eyes: Dark · Hat: Blade"},
-  {id:10,name:"Solar Flare",rarity:"rare",bgColor:"linear-gradient(135deg,#1a0a00,#2d1500)",price:"0.75 SOL",traits:"Body: Sunset Orange · Eyes: Solar · Hat: Sun"},
-  {id:11,name:"Coral Dream",rarity:"common",bgColor:"linear-gradient(135deg,#1a0010,#2d0020)",price:"0.5 SOL",traits:"Body: Coral Pink · Eyes: Blossom · Acc: Butterfly"},
-  {id:12,name:"Abyssal One",rarity:"legendary",bgColor:"linear-gradient(135deg,#000000,#0a0020)",price:"5.0 SOL",traits:"Body: Void · Eyes: Abyss · 1-of-1 ULTRA RARE"},
-  {id:13,name:"Storm Rider",rarity:"epic",bgColor:"linear-gradient(135deg,#050510,#0f0f30)",price:"1.0 SOL",traits:"Body: Indigo Storm · Eyes: Thunder · Hat: Lightning"},
-  {id:14,name:"Jade Current",rarity:"common",bgColor:"linear-gradient(135deg,#001a0a,#002d12)",price:"0.5 SOL",traits:"Body: Jade Green · Eyes: Leaf · Hat: Bamboo"},
-  {id:15,name:"Lava Beast",rarity:"epic",bgColor:"linear-gradient(135deg,#1a0500,#2d0800)",price:"1.3 SOL",traits:"Body: Lava · Eyes: Volcano · Acc: Skull"},
-  {id:16,name:"Pearl Mist",rarity:"common",bgColor:"linear-gradient(135deg,#0a1520,#142030)",price:"0.5 SOL",traits:"Body: Pearl White · Eyes: Mist · Aura: Cloud"},
-  {id:17,name:"Prism Wave",rarity:"rare",bgColor:"linear-gradient(135deg,#0a0a1a,#150a2d)",price:"0.8 SOL",traits:"Body: Prism Purple · Eyes: Rainbow · Acc: Diamond"},
-  {id:18,name:"Iron Tide",rarity:"common",bgColor:"linear-gradient(135deg,#0f0f0f,#1a1a1a)",price:"0.5 SOL",traits:"Body: Steel Gray · Eyes: Gear · Hat: Bolt"},
-  {id:19,name:"Void Sovereign",rarity:"legendary",bgColor:"linear-gradient(135deg,#030305,#08081a)",price:"4.0 SOL",traits:"Body: Dark Matter · Eyes: All-Seeing · 1-of-1"},
-  {id:20,name:"Dawn Breaker",rarity:"rare",bgColor:"linear-gradient(135deg,#0a0510,#1a0d00)",price:"0.8 SOL",traits:"Body: Dawn Gold · Eyes: Sunrise · Hat: Sun"},
-  {id:21,name:"Phantom Deep",rarity:"epic",bgColor:"linear-gradient(135deg,#080010,#120020)",price:"1.0 SOL",traits:"Body: Phantom Violet · Eyes: Ghost · Hat: Mask"},
-  {id:22,name:"Glacier",rarity:"common",bgColor:"linear-gradient(135deg,#001520,#001a28)",price:"0.5 SOL",traits:"Body: Ice Blue · Eyes: Frozen · Hat: Peak"},
-  {id:23,name:"Crimson Lord",rarity:"rare",bgColor:"linear-gradient(135deg,#150000,#250000)",price:"0.75 SOL",traits:"Body: Crimson · Eyes: Blood · Hat: Black Flag"},
-  {id:24,name:"Cosmic Drift",rarity:"epic",bgColor:"linear-gradient(135deg,#03000a,#0a0015)",price:"1.2 SOL",traits:"Body: Cosmic Indigo · Eyes: Galaxy · Acc: Planet"},
-  {id:25,name:"Sahara Wave",rarity:"common",bgColor:"linear-gradient(135deg,#150a00,#251000)",price:"0.5 SOL",traits:"Body: Desert Gold · Eyes: Cactus · Hat: Dune"},
-  {id:26,name:"Obsidian Fury",rarity:"rare",bgColor:"linear-gradient(135deg,#020202,#0a0a0a)",price:"0.8 SOL",traits:"Body: Black Matter · Eyes: Rage · Acc: Bomb"},
-  {id:27,name:"Aurora",rarity:"epic",bgColor:"linear-gradient(135deg,#000d10,#001015)",price:"1.1 SOL",traits:"Body: Aurora Teal · Eyes: Cosmos · Aura: Borealis"},
-  {id:28,name:"Tidal Force",rarity:"common",bgColor:"linear-gradient(135deg,#001020,#001828)",price:"0.5 SOL",traits:"Body: Ocean Blue · Eyes: Wave · Hat: Anchor"},
-  {id:29,name:"Eternal Flame",rarity:"rare",bgColor:"linear-gradient(135deg,#100500,#200a00)",price:"0.75 SOL",traits:"Body: Flame Orange · Eyes: Fire · Acc: Infinity"},
-  {id:30,name:"The Origin",rarity:"legendary",bgColor:"linear-gradient(135deg,#000000,#050505)",price:"10.0 SOL",traits:"Body: Pure White · 1-of-1 GENESIS ORIGIN"}
+  {id:1,name:"Alpha Whale",rarity:"legendary",price:"2.5 SOL",traits:"Crown · Gold body · Star eyes",bg:"#f7c948",hat:"crown",eyes:"star",acc:"chain",color:"#f5d06e",outline:"#b8860b"},
+  {id:2,name:"Deep Blue",rarity:"epic",price:"1.2 SOL",traits:"Beanie · Blue body · Cool eyes",bg:"#5bb8f5",hat:"beanie_blue",eyes:"cool",acc:"none",color:"#4a90c4",outline:"#1a5276"},
+  {id:3,name:"Golden Tide",rarity:"legendary",price:"3.0 SOL",traits:"Cap red · Gold body · Wink",bg:"#f0c040",hat:"cap_red",eyes:"wink",acc:"chain",color:"#f5d06e",outline:"#b8860b"},
+  {id:4,name:"Mystic Depth",rarity:"epic",price:"1.0 SOL",traits:"Wizard hat · Purple body · Mystic eyes",bg:"#7c3aed",hat:"wizard",eyes:"mystic",acc:"none",color:"#9b59b6",outline:"#4a235a"},
+  {id:5,name:"Arctic Surge",rarity:"rare",price:"0.8 SOL",traits:"Beanie white · Ice body · Chill eyes",bg:"#d6eaf8",hat:"beanie_white",eyes:"chill",acc:"scarf",color:"#aed6f1",outline:"#2980b9"},
+  {id:6,name:"Ember Whale",rarity:"epic",price:"1.1 SOL",traits:"No hat · Red body · Fire eyes",bg:"#c0392b",hat:"none",eyes:"fire",acc:"none",color:"#e74c3c",outline:"#7b241c"},
+  {id:7,name:"Tide Breaker",rarity:"rare",price:"0.75 SOL",traits:"Cap green · Green body · Happy eyes",bg:"#27ae60",hat:"cap_green",eyes:"happy",acc:"none",color:"#2ecc71",outline:"#1a5e37"},
+  {id:8,name:"Neon Flash",rarity:"rare",price:"0.7 SOL",traits:"Headphones · Cyan body · Electric eyes",bg:"#0d1117",hat:"headphones",eyes:"electric",acc:"none",color:"#00d4ff",outline:"#005f73"},
+  {id:9,name:"Shadow King",rarity:"rare",price:"0.8 SOL",traits:"Bandana · Dark body · Mean eyes",bg:"#1a1a2e",hat:"bandana",eyes:"mean",acc:"none",color:"#2c3e50",outline:"#1a252f"},
+  {id:10,name:"Solar Flare",rarity:"rare",price:"0.75 SOL",traits:"Sunglasses · Orange body · Happy eyes",bg:"#f39c12",hat:"none",eyes:"sunglasses",acc:"none",color:"#f0a500",outline:"#7d4e00"},
+  {id:11,name:"Coral Dream",rarity:"common",price:"0.5 SOL",traits:"Flower · Pink body · Kawaii eyes",bg:"#f8a5c2",hat:"flower",eyes:"kawaii",acc:"none",color:"#fd79a8",outline:"#a3306a"},
+  {id:12,name:"Abyssal One",rarity:"legendary",price:"5.0 SOL",traits:"3D glasses · Black body · Void eyes",bg:"#0a0a0a",hat:"3d_glasses",eyes:"void",acc:"chain",color:"#1a1a2e",outline:"#000"},
+  {id:13,name:"Storm Rider",rarity:"epic",price:"1.0 SOL",traits:"Lightning bolt · Blue body · Thunder eyes",bg:"#2c3e50",hat:"lightning",eyes:"thunder",acc:"none",color:"#3498db",outline:"#1a2634"},
+  {id:14,name:"Jade Current",rarity:"common",price:"0.5 SOL",traits:"Leaf · Jade body · Happy eyes",bg:"#a8e6cf",hat:"leaf",eyes:"happy",acc:"none",color:"#00b894",outline:"#006d4e"},
+  {id:15,name:"Lava Beast",rarity:"epic",price:"1.3 SOL",traits:"Horns · Red body · Angry eyes",bg:"#8e1010",hat:"horns",eyes:"angry",acc:"none",color:"#c0392b",outline:"#5b0000"},
+  {id:16,name:"Pearl Mist",rarity:"common",price:"0.5 SOL",traits:"No hat · White body · Dreamy eyes",bg:"#ecf0f1",hat:"none",eyes:"dreamy",acc:"none",color:"#f5f5f5",outline:"#bdc3c7"},
+  {id:17,name:"Prism Wave",rarity:"rare",price:"0.8 SOL",traits:"Party hat · Purple body · Rainbow eyes",bg:"#8e44ad",hat:"party",eyes:"rainbow",acc:"none",color:"#9b59b6",outline:"#4a235a"},
+  {id:18,name:"Iron Tide",rarity:"common",price:"0.5 SOL",traits:"Helmet · Gray body · Serious eyes",bg:"#7f8c8d",hat:"helmet",eyes:"serious",acc:"none",color:"#95a5a6",outline:"#2c3e50"},
+  {id:19,name:"Void Sovereign",rarity:"legendary",price:"4.0 SOL",traits:"Crown dark · Black body · Galaxy eyes",bg:"#0d0221",hat:"crown_dark",eyes:"galaxy",acc:"chain",color:"#1a0030",outline:"#000"},
+  {id:20,name:"Dawn Breaker",rarity:"rare",price:"0.8 SOL",traits:"Cap gold · Yellow body · Happy eyes",bg:"#f6d365",hat:"cap_gold",eyes:"happy",acc:"none",color:"#f7c948",outline:"#9a6c00"},
+  {id:21,name:"Phantom Deep",rarity:"epic",price:"1.0 SOL",traits:"Ghost mask · Purple body · Ghost eyes",bg:"#4a0050",hat:"mask",eyes:"ghost",acc:"none",color:"#7d3c98",outline:"#2d0040"},
+  {id:22,name:"Glacier",rarity:"common",price:"0.5 SOL",traits:"Earmuffs · Ice body · Chill eyes",bg:"#d6eaf8",hat:"earmuffs",eyes:"chill",acc:"none",color:"#85c1e9",outline:"#2471a3"},
+  {id:23,name:"Crimson Lord",rarity:"rare",price:"0.75 SOL",traits:"Bandana red · Crimson body · Mean eyes",bg:"#7b241c",hat:"bandana_red",eyes:"mean",acc:"none",color:"#c0392b",outline:"#4a0000"},
+  {id:24,name:"Cosmic Drift",rarity:"epic",price:"1.2 SOL",traits:"Astronaut · Dark body · Space eyes",bg:"#0a0a2e",hat:"astronaut",eyes:"space",acc:"none",color:"#1a1a6e",outline:"#000020"},
+  {id:25,name:"Sahara Wave",rarity:"common",price:"0.5 SOL",traits:"Sun hat · Tan body · Lazy eyes",bg:"#f0b429",hat:"sun_hat",eyes:"lazy",acc:"none",color:"#d4a017",outline:"#7d5a00"},
+  {id:26,name:"Obsidian Fury",rarity:"rare",price:"0.8 SOL",traits:"Backwards cap · Black body · Angry eyes",bg:"#1c1c1c",hat:"cap_back",eyes:"angry",acc:"none",color:"#2c2c2c",outline:"#000"},
+  {id:27,name:"Aurora",rarity:"epic",price:"1.1 SOL",traits:"Halo · Teal body · Aurora eyes",bg:"#004d40",hat:"halo",eyes:"aurora",acc:"none",color:"#00897b",outline:"#002d26"},
+  {id:28,name:"Tidal Force",rarity:"common",price:"0.5 SOL",traits:"Sailor hat · Blue body · Happy eyes",bg:"#1565c0",hat:"sailor",eyes:"happy",acc:"none",color:"#1976d2",outline:"#0a3d62"},
+  {id:29,name:"Eternal Flame",rarity:"rare",price:"0.75 SOL",traits:"Flame crown · Orange body · Fire eyes",bg:"#bf360c",hat:"flame",eyes:"fire",acc:"none",color:"#e64a19",outline:"#7c2600"},
+  {id:30,name:"The Origin",rarity:"legendary",price:"10.0 SOL",traits:"Halo gold · White body · Divine eyes",bg:"#fff9e6",hat:"halo_gold",eyes:"divine",acc:"chain",color:"#fffde7",outline:"#bfa000"},
 ];
-function getRarityColor(r){return r==='legendary'?'#f0c040':r==='epic'?'#c084fc':r==='rare'?'#00d4ff':'#7aa5c8'}
-function buildGrid(filter='all'){
-  const grid=document.getElementById('nft-grid');
-  const filtered=filter==='all'?WHALES:WHALES.filter(w=>w.rarity===filter);
-  grid.innerHTML=filtered.map(w=>`
-    <div class="nft-card ${w.rarity}">
-      <div class="nft-art" style="background:${w.bgColor}">
-        <span style="filter:drop-shadow(0 0 20px ${getRarityColor(w.rarity)})">🐋</span>
-        <span class="nft-rarity-badge badge-${w.rarity}">${w.rarity}</span>
-      </div>
-      <div class="nft-info">
-        <div class="nft-name">${w.name} #${String(w.id).padStart(3,'0')}</div>
-        <div class="nft-traits">${w.traits}</div>
-        <div class="nft-price"><span class="nft-sol">${w.price}</span><span class="nft-id">${w.rarity==='legendary'?'★ 1-of-1':''}</span></div>
-      </div>
-    </div>`).join('');
+
+function drawEyes(type,cx,cy){
+  const e={
+    happy:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx-12}" cy="${cy-1}" r="2.5" fill="#222"/><circle cx="${cx+12}" cy="${cy-1}" r="2.5" fill="#222"/><path d="M${cx-15} ${cy+2} Q${cx-12} ${cy+6} ${cx-9} ${cy+2}" fill="none" stroke="#222" stroke-width="1.5"/><path d="M${cx+9} ${cy+2} Q${cx+12} ${cy+6} ${cx+15} ${cy+2}" fill="none" stroke="#222" stroke-width="1.5"/>`,
+    cool:`<ellipse cx="${cx-12}" cy="${cy}" rx="7" ry="5" fill="#222"/><ellipse cx="${cx+12}" cy="${cy}" rx="7" ry="5" fill="#222"/><line x1="${cx-19}" y1="${cy}" x2="${cx-5}" y2="${cy}" stroke="#555" stroke-width="1.5"/><line x1="${cx+5}" y1="${cy}" x2="${cx+19}" y2="${cy}" stroke="#555" stroke-width="1.5"/>`,
+    star:`<text x="${cx-20}" y="${cy+6}" font-size="15" fill="#f0c040">★</text><text x="${cx+4}" y="${cy+6}" font-size="15" fill="#f0c040">★</text>`,
+    wink:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx-12}" cy="${cy-1}" r="2.5" fill="#222"/><path d="M${cx+5} ${cy-3} Q${cx+12} ${cy+3} ${cx+19} ${cy-3}" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>`,
+    fire:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#ff6b35"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#ff6b35"/><circle cx="${cx-12}" cy="${cy-1}" r="3" fill="#fff200"/><circle cx="${cx+12}" cy="${cy-1}" r="3" fill="#fff200"/>`,
+    mystic:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#9b59b6"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#9b59b6"/><circle cx="${cx-12}" cy="${cy}" r="3" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="3" fill="#fff"/>`,
+    electric:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#00d4ff"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#00d4ff"/><circle cx="${cx-12}" cy="${cy}" r="3" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="3" fill="#fff"/>`,
+    mean:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx-12}" cy="${cy+1}" r="2.5" fill="#222"/><circle cx="${cx+12}" cy="${cy+1}" r="2.5" fill="#222"/><line x1="${cx-18}" y1="${cy-7}" x2="${cx-6}" y2="${cy-3}" stroke="#222" stroke-width="2"/><line x1="${cx+6}" y1="${cy-3}" x2="${cx+18}" y2="${cy-7}" stroke="#222" stroke-width="2"/>`,
+    kawaii:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#fff"/><path d="M${cx-15} ${cy+1} Q${cx-12} ${cy-4} ${cx-9} ${cy+1}" fill="#222"/><path d="M${cx+9} ${cy+1} Q${cx+12} ${cy-4} ${cx+15} ${cy+1}" fill="#222"/>`,
+    void:`<circle cx="${cx-12}" cy="${cy}" r="7" fill="#000"/><circle cx="${cx+12}" cy="${cy}" r="7" fill="#000"/><circle cx="${cx-12}" cy="${cy}" r="3" fill="#fff" opacity="0.3"/><circle cx="${cx+12}" cy="${cy}" r="3" fill="#fff" opacity="0.3"/>`,
+    sunglasses:`<rect x="${cx-20}" y="${cy-6}" width="16" height="11" rx="4" fill="#111"/><rect x="${cx+4}" y="${cy-6}" width="16" height="11" rx="4" fill="#111"/><line x1="${cx-4}" y1="${cy}" x2="${cx+4}" y2="${cy}" stroke="#444" stroke-width="1.5"/>`,
+    dreamy:`<path d="M${cx-18} ${cy} Q${cx-12} ${cy-8} ${cx-6} ${cy}" fill="none" stroke="#aaa" stroke-width="2.5"/><path d="M${cx+6} ${cy} Q${cx+12} ${cy-8} ${cx+18} ${cy}" fill="none" stroke="#aaa" stroke-width="2.5"/>`,
+    angry:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx-12}" cy="${cy+2}" r="2.5" fill="#c0392b"/><circle cx="${cx+12}" cy="${cy+2}" r="2.5" fill="#c0392b"/><line x1="${cx-18}" y1="${cy-6}" x2="${cx-6}" y2="${cy-2}" stroke="#c0392b" stroke-width="2.5"/><line x1="${cx+6}" y1="${cy-2}" x2="${cx+18}" y2="${cy-6}" stroke="#c0392b" stroke-width="2.5"/>`,
+    ghost:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fff" opacity="0.7"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#fff" opacity="0.7"/><circle cx="${cx-12}" cy="${cy}" r="3" fill="#4a0050"/><circle cx="${cx+12}" cy="${cy}" r="3" fill="#4a0050"/>`,
+    galaxy:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#0d0221"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#0d0221"/><circle cx="${cx-12}" cy="${cy}" r="3" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="3" fill="#fff"/>`,
+    rainbow:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx-12}" cy="${cy}" r="3" fill="#e74c3c"/><circle cx="${cx+12}" cy="${cy}" r="3" fill="#3498db"/>`,
+    serious:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx-12}" cy="${cy}" r="2.5" fill="#555"/><circle cx="${cx+12}" cy="${cy}" r="2.5" fill="#555"/>`,
+    aurora:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#00897b"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#00897b"/><circle cx="${cx-12}" cy="${cy}" r="3" fill="#e0f7fa"/><circle cx="${cx+12}" cy="${cy}" r="3" fill="#e0f7fa"/>`,
+    space:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#0a0a2e"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#0a0a2e"/><circle cx="${cx-12}" cy="${cy}" r="2.5" fill="#00d4ff"/><circle cx="${cx+12}" cy="${cy}" r="2.5" fill="#00d4ff"/>`,
+    thunder:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#fff"/><circle cx="${cx-12}" cy="${cy}" r="3" fill="#f1c40f"/><circle cx="${cx+12}" cy="${cy}" r="3" fill="#f1c40f"/>`,
+    lazy:`<path d="M${cx-18} ${cy-2} Q${cx-12} ${cy+3} ${cx-6} ${cy-2}" fill="none" stroke="#8B6914" stroke-width="2.5"/><path d="M${cx+6} ${cy-2} Q${cx+12} ${cy+3} ${cx+18} ${cy-2}" fill="none" stroke="#8B6914" stroke-width="2.5"/>`,
+    chill:`<path d="M${cx-18} ${cy-1} Q${cx-12} ${cy+4} ${cx-6} ${cy-1}" fill="none" stroke="#2980b9" stroke-width="2.5"/><path d="M${cx+6} ${cy-1} Q${cx+12} ${cy+4} ${cx+18} ${cy-1}" fill="none" stroke="#2980b9" stroke-width="2.5"/>`,
+    divine:`<circle cx="${cx-12}" cy="${cy}" r="6" fill="#fffde7"/><circle cx="${cx+12}" cy="${cy}" r="6" fill="#fffde7"/><circle cx="${cx-12}" cy="${cy}" r="3" fill="#f0c040"/><circle cx="${cx+12}" cy="${cy}" r="3" fill="#f0c040"/>`,
+  };
+  return e[type]||e['happy'];
 }
+
+function drawHat(type,cx,cy){
+  const h={
+    crown:`<polygon points="${cx},${cy-38} ${cx-8},${cy-22} ${cx-20},${cy-32} ${cx-16},${cy-20} ${cx+16},${cy-20} ${cx+20},${cy-32} ${cx+8},${cy-22}" fill="#f0c040" stroke="#b8860b" stroke-width="1.5"/><rect x="${cx-18}" y="${cy-22}" width="36" height="6" rx="2" fill="#f0c040" stroke="#b8860b" stroke-width="1"/>`,
+    crown_dark:`<polygon points="${cx},${cy-38} ${cx-8},${cy-22} ${cx-20},${cy-32} ${cx-16},${cy-20} ${cx+16},${cy-20} ${cx+20},${cy-32} ${cx+8},${cy-22}" fill="#4a0080" stroke="#9b59b6" stroke-width="1.5"/><rect x="${cx-18}" y="${cy-22}" width="36" height="6" rx="2" fill="#4a0080"/>`,
+    beanie_blue:`<ellipse cx="${cx}" cy="${cy-24}" rx="22" ry="18" fill="#2980b9"/><rect x="${cx-22}" y="${cy-14}" width="44" height="8" rx="2" fill="#1a5276"/><circle cx="${cx}" cy="${cy-40}" r="6" fill="#f5f5f5"/>`,
+    beanie_white:`<ellipse cx="${cx}" cy="${cy-24}" rx="22" ry="18" fill="#ecf0f1"/><rect x="${cx-22}" y="${cy-14}" width="44" height="8" rx="2" fill="#bdc3c7"/><circle cx="${cx}" cy="${cy-40}" r="6" fill="#fff"/>`,
+    cap_red:`<ellipse cx="${cx}" cy="${cy-20}" rx="24" ry="14" fill="#c0392b"/><rect x="${cx-24}" y="${cy-10}" width="48" height="7" rx="2" fill="#922b21"/><ellipse cx="${cx+28}" cy="${cy-6}" rx="12" ry="5" fill="#c0392b"/>`,
+    cap_green:`<ellipse cx="${cx}" cy="${cy-20}" rx="24" ry="14" fill="#27ae60"/><rect x="${cx-24}" y="${cy-10}" width="48" height="7" rx="2" fill="#1a7a43"/><ellipse cx="${cx+28}" cy="${cy-6}" rx="12" ry="5" fill="#27ae60"/>`,
+    cap_gold:`<ellipse cx="${cx}" cy="${cy-20}" rx="24" ry="14" fill="#f0c040"/><rect x="${cx-24}" y="${cy-10}" width="48" height="7" rx="2" fill="#b8860b"/><ellipse cx="${cx+28}" cy="${cy-6}" rx="12" ry="5" fill="#f0c040"/>`,
+    cap_back:`<ellipse cx="${cx}" cy="${cy-20}" rx="24" ry="14" fill="#1c1c1c"/><rect x="${cx-24}" y="${cy-10}" width="48" height="7" rx="2" fill="#000"/><ellipse cx="${cx-28}" cy="${cy-6}" rx="12" ry="5" fill="#1c1c1c"/>`,
+    wizard:`<polygon points="${cx},${cy-55} ${cx-20},${cy-18} ${cx+20},${cy-18}" fill="#9b59b6" stroke="#6c3483" stroke-width="1.5"/><ellipse cx="${cx}" cy="${cy-18}" rx="24" ry="7" fill="#7d3c98"/><text x="${cx-6}" y="${cy-30}" font-size="10" fill="#f0c040">★</text>`,
+    headphones:`<rect x="${cx-26}" y="${cy-28}" width="52" height="8" rx="4" fill="#333"/><rect x="${cx-30}" y="${cy-18}" width="10" height="16" rx="5" fill="#222"/><rect x="${cx+20}" y="${cy-18}" width="10" height="16" rx="5" fill="#222"/>`,
+    bandana:`<path d="M${cx-24} ${cy+5} Q${cx} ${cy-8} ${cx+24} ${cy+5} L${cx+24} ${cy+16} Q${cx} ${cy+8} ${cx-24} ${cy+16}Z" fill="#2c3e50"/>`,
+    bandana_red:`<path d="M${cx-24} ${cy+5} Q${cx} ${cy-8} ${cx+24} ${cy+5} L${cx+24} ${cy+16} Q${cx} ${cy+8} ${cx-24} ${cy+16}Z" fill="#c0392b"/>`,
+    flower:`<circle cx="${cx}" cy="${cy-32}" r="8" fill="#fd79a8"/><circle cx="${cx-10}" cy="${cy-28}" r="6" fill="#ff9ff3"/><circle cx="${cx+10}" cy="${cy-28}" r="6" fill="#ff9ff3"/><circle cx="${cx}" cy="${cy-32}" r="4" fill="#ffd700"/>`,
+    leaf:`<ellipse cx="${cx}" cy="${cy-28}" rx="14" ry="8" fill="#27ae60" transform="rotate(-20,${cx},${cy-28})"/>`,
+    party:`<polygon points="${cx},${cy-48} ${cx-14},${cy-20} ${cx+14},${cy-20}" fill="#e74c3c"/><ellipse cx="${cx}" cy="${cy-20}" rx="16" ry="5" fill="#c0392b"/><circle cx="${cx}" cy="${cy-48}" r="4" fill="#f0c040"/>`,
+    helmet:`<ellipse cx="${cx}" cy="${cy-24}" rx="26" ry="20" fill="#7f8c8d"/><ellipse cx="${cx}" cy="${cy-14}" rx="26" ry="7" fill="#636e72"/><rect x="${cx-10}" y="${cy-34}" width="20" height="5" rx="2" fill="#95a5a6"/>`,
+    mask:`<ellipse cx="${cx}" cy="${cy+5}" rx="20" ry="14" fill="#4a0050" opacity="0.85"/><circle cx="${cx-7}" cy="${cy+2}" r="4" fill="#9b59b6" opacity="0.7"/><circle cx="${cx+7}" cy="${cy+2}" r="4" fill="#9b59b6" opacity="0.7"/>`,
+    earmuffs:`<circle cx="${cx-26}" cy="${cy-8}" r="9" fill="#85c1e9"/><circle cx="${cx+26}" cy="${cy-8}" r="9" fill="#85c1e9"/><rect x="${cx-26}" y="${cy-12}" width="52" height="4" rx="2" fill="#5dade2"/>`,
+    astronaut:`<ellipse cx="${cx}" cy="${cy-18}" rx="28" ry="26" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/><rect x="${cx-16}" y="${cy-28}" width="32" height="20" rx="4" fill="#d6eaf8" opacity="0.8"/>`,
+    halo:`<ellipse cx="${cx}" cy="${cy-42}" rx="22" ry="6" fill="none" stroke="#00d4ff" stroke-width="3" opacity="0.8"/>`,
+    halo_gold:`<ellipse cx="${cx}" cy="${cy-42}" rx="22" ry="6" fill="none" stroke="#f0c040" stroke-width="3"/>`,
+    lightning:`<text x="${cx-12}" y="${cy-22}" font-size="28" fill="#f1c40f">⚡</text>`,
+    horns:`<polygon points="${cx-18},${cy-18} ${cx-26},${cy-42} ${cx-8},${cy-20}" fill="#7b0000"/><polygon points="${cx+18},${cy-18} ${cx+26},${cy-42} ${cx+8},${cy-20}" fill="#7b0000"/>`,
+    flame:`<text x="${cx-16}" y="${cy-18}" font-size="28" fill="#e64a19">🔥</text>`,
+    sailor:`<rect x="${cx-20}" y="${cy-28}" width="40" height="12" rx="2" fill="#fff"/><rect x="${cx-20}" y="${cy-28}" width="40" height="4" fill="#1565c0"/><circle cx="${cx}" cy="${cy-40}" r="4" fill="#1565c0"/>`,
+    sun_hat:`<ellipse cx="${cx}" cy="${cy-16}" rx="30" ry="8" fill="#d4a017"/><ellipse cx="${cx}" cy="${cy-22}" rx="18" ry="14" fill="#f0b429"/>`,
+    "3d_glasses":`<rect x="${cx-22}" y="${cy-8}" width="18" height="13" rx="4" fill="#e74c3c" opacity="0.85"/><rect x="${cx+4}" y="${cy-8}" width="18" height="13" rx="4" fill="#3498db" opacity="0.85"/><line x1="${cx-4}" y1="${cy-1}" x2="${cx+4}" y2="${cy-1}" stroke="#222" stroke-width="1.5"/>`,
+    none:``,
+  };
+  return h[type]||'';
+}
+
+function drawAcc(type,cx,cy){
+  const a={
+    chain:`<path d="M${cx-18} ${cy+38} Q${cx} ${cy+45} ${cx+18} ${cy+38}" fill="none" stroke="#f0c040" stroke-width="3"/><circle cx="${cx}" cy="${cy+46}" r="6" fill="#f0c040"/>`,
+    scarf:`<path d="M${cx-22} ${cy+30} Q${cx} ${cy+38} ${cx+22} ${cy+30}" fill="#85c1e9" stroke="#5dade2" stroke-width="1"/>`,
+    none:``
+  };
+  return a[type]||'';
+}
+
+function drawWhaleCard(w){
+  const cx=100,cy=110;
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%">
+    <rect width="200" height="200" fill="${w.bg}"/>
+    <ellipse cx="${cx}" cy="${cy+10}" rx="62" ry="48" fill="${w.color}" stroke="${w.outline}" stroke-width="2.5"/>
+    <ellipse cx="${cx}" cy="${cy+20}" rx="38" ry="28" fill="#fff" opacity="0.22"/>
+    <ellipse cx="${cx-58}" cy="${cy+28}" rx="18" ry="10" fill="${w.color}" stroke="${w.outline}" stroke-width="2" transform="rotate(-25,${cx-58},${cy+28})"/>
+    <ellipse cx="${cx-58}" cy="${cy+8}" rx="18" ry="10" fill="${w.color}" stroke="${w.outline}" stroke-width="2" transform="rotate(25,${cx-58},${cy+8})"/>
+    <ellipse cx="${cx+20}" cy="${cy+50}" rx="22" ry="10" fill="${w.color}" stroke="${w.outline}" stroke-width="2" transform="rotate(-15,${cx+20},${cy+50})"/>
+    <path d="M${cx-15} ${cy+28} Q${cx} ${cy+36} ${cx+15} ${cy+28}" fill="none" stroke="${w.outline}" stroke-width="2" stroke-linecap="round"/>
+    ${drawEyes(w.eyes,cx,cy-5)}
+    <ellipse cx="${cx-28}" cy="${cy+10}" rx="10" ry="6" fill="#ff9999" opacity="0.35"/>
+    <ellipse cx="${cx+28}" cy="${cy+10}" rx="10" ry="6" fill="#ff9999" opacity="0.35"/>
+    ${drawHat(w.hat,cx,cy-15)}
+    ${drawAcc(w.acc,cx,cy)}
+  </svg>`;
+}
+
 function filterNFT(f,btn){
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  buildGrid(f);
+  const list=f==='all'?WHALES:WHALES.filter(w=>w.rarity===f);
+  document.getElementById('nft-grid').innerHTML=list.map(w=>`
+    <div class="nft-card ${w.rarity}">
+      ${drawWhaleCard(w)}
+      <div class="nft-info">
+        <div class="nft-name">${w.name} #${String(w.id).padStart(3,'0')}</div>
+        <div class="nft-traits">${w.traits}</div>
+        <div class="nft-bottom">
+          <span class="nft-price">${w.price}</span>
+          <span class="nft-badge badge-${w.rarity}">${w.rarity}</span>
+        </div>
+      </div>
+    </div>`).join('');
 }
+
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
   document.getElementById('nav-'+name).classList.add('active');
   window.scrollTo(0,0);
-  if(name==='collection') buildGrid();
+  if(name==='collection') filterNFT('all',document.querySelector('.filter-btn'));
 }
+
 function toggleFaq(el){el.parentElement.classList.toggle('open')}
-buildGrid();
+
+filterNFT('all',document.querySelector('.filter-btn'));
 </script>
 </body>
 </html>
