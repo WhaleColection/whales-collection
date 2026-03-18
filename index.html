@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whales Collection — Solana NFT</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ocean:#030d1a;--deep:#050f22;--surface:#071629;
+  --glow:#00d4ff;--gold:#f0c040;--text:#e8f4ff;--muted:#7aa5c8;
+  --card:rgba(0,30,60,0.7);--border:rgba(0,212,255,0.2);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Space Mono',monospace;background:var(--ocean);color:var(--text);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(3,13,26,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--glow);letter-spacing:2px;cursor:pointer}
+.nav-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.68rem;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--glow)}
+.page{display:none;padding-top:70px;min-height:100vh}
+.page.active{display:block}
+.hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:4rem 2rem 3rem;text-align:center}
+.ocean-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,#001a3a 0%,#030d1a 60%)}
+.whale-hero{font-size:6rem;z-index:2;position:relative;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 40px rgba(0,212,255,0.4))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.hero-tag{z-index:2;position:relative;font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--glow);margin-bottom:1.2rem;border:1px solid var(--border);padding:0.35rem 1rem;border-radius:20px;background:rgba(0,212,255,0.05)}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,6vw,5rem);line-height:1.05;z-index:2;position:relative;margin:0.8rem 0;color:#fff}
+.hero h1 span{color:var(--glow)}
+.hero p{z-index:2;position:relative;max-width:500px;color:var(--muted);font-size:0.85rem;line-height:1.8;margin-bottom:2rem}
+.hero-stats{z-index:2;position:relative;display:flex;gap:2.5rem;margin-bottom:2.5rem;flex-wrap:wrap;justify-content:center}
+.stat{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--gold)}
+.stat-label{font-size:0.6rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.btn{background:var(--glow);color:#030d1a;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:2px;padding:0.9rem 2.5rem;border:none;border-radius:4px;cursor:pointer;transition:all 0.2s;box-shadow:0 0 30px rgba(0,212,255,0.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,212,255,0.45)}
+.btn-outline{background:transparent;color:var(--glow);border:1px solid var(--glow);font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:2px;padding:0.9rem 2.5rem;border-radius:4px;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{background:rgba(0,212,255,0.08)}
+.section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-tag{font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--glow);margin-bottom:0.8rem}
+.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem;color:#fff}
+.section-sub{color:var(--muted);font-size:0.82rem;line-height:1.9;max-width:540px;margin-bottom:3rem}
+.divider{width:100%;height:1px;background:var(--border);max-width:1100px;margin:0 auto}
+.mcap-banner{background:linear-gradient(135deg,rgba(240,192,64,0.1),rgba(0,212,255,0.08));border:1px solid rgba(240,192,64,0.3);border-radius:8px;padding:2rem;margin:2rem 0;text-align:center}
+.mcap-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--gold);margin-bottom:0.5rem}
+.mcap-desc{font-size:0.78rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem}
+.mcap-steps{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.mcap-step{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:0.8rem 1.2rem;text-align:center;min-width:100px}
+.mcap-step.done{border-color:var(--gold);background:rgba(240,192,64,0.08)}
+.mcap-step.current{border-color:var(--glow);background:rgba(0,212,255,0.08);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,212,255,0.2)}50%{box-shadow:0 0 0 8px rgba(0,212,255,0)}}
+.mcap-val{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--gold)}
+.mcap-nft{font-size:0.65rem;color:var(--muted);margin-top:0.2rem}
+.mcap-status{font-size:0.6rem;color:var(--glow);margin-top:0.3rem;text-transform:uppercase;letter-spacing:1px}
+.nft-filters{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.filter-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.7rem;padding:0.4rem 1rem;border-radius:20px;cursor:pointer;transition:all 0.2s;text-transform:uppercase;letter-spacing:1px}
+.filter-btn.active,.filter-btn:hover{border-color:var(--glow);color:var(--glow)}
+.nft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem}
+.nft-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:transform 0.2s,border-color 0.2s;cursor:pointer}
+.nft-card:hover{transform:translateY(-5px);border-color:var(--glow)}
+.nft-card.rare{border-color:rgba(240,192,64,0.4)}
+.nft-card.epic{border-color:rgba(192,132,252,0.4)}
+.nft-card.legendary{border-color:rgba(255,107,53,0.4)}
+.nft-art{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden}
+.nft-rarity-badge{position:absolute;top:8px;right:8px;font-size:0.55rem;letter-spacing:1px;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700}
+.badge-common{background:rgba(122,165,200,0.2);color:#7aa5c8}
+.badge-rare{background:rgba(240,192,64,0.2);color:#f0c040}
+.badge-epic{background:rgba(192,132,252,0.2);color:#c084fc}
+.badge-legendary{background:rgba(255,107,53,0.25);color:#ff6b35}
+.nft-info{padding:0.9rem}
+.nft-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;margin-bottom:0.3rem}
+.nft-traits{font-size:0.65rem;color:var(--muted);line-height:1.6}
+.nft-price{display:flex;justify-content:space-between;align-items:center;margin-top:0.7rem;padding-top:0.7rem;border-top:1px solid var(--border)}
+.nft-sol{font-family:'Syne',sans-serif;font-size:0.8rem;color:var(--gold)}
+.nft-id{font-size:0.6rem;color:var(--muted)}
+.traits-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-top:2rem}
+.trait-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.5rem 1rem;text-align:center;transition:border-color 0.2s,transform 0.2s}
+.trait-card:hover{border-color:var(--glow);transform:translateY(-3px)}
+.trait-icon{font-size:2rem;margin-bottom:0.7rem}
+.trait-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;color:#fff;margin-bottom:0.2rem}
+.trait-count{font-size:0.68rem;color:var(--muted)}
+.trait-bar{margin-top:0.6rem;height:3px;background:rgba(0,212,255,0.1);border-radius:2px}
+.trait-fill{height:100%;background:var(--glow);border-radius:2px}
+.roadmap{display:flex;flex-direction:column;gap:0;margin-top:2rem;position:relative}
+.roadmap::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--border)}
+.phase{display:flex;gap:2rem;position:relative;padding-bottom:2.5rem}
+.phase-dot{width:38px;height:38px;min-width:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:0.8rem;z-index:1}
+.phase-dot.done{background:var(--gold);color:#030d1a}
+.phase-dot.active{background:var(--glow);color:#030d1a;box-shadow:0 0 20px rgba(0,212,255,0.4)}
+.phase-dot.upcoming{background:var(--card);color:var(--muted);border:1px solid var(--border)}
+.phase-label{font-size:0.6rem;color:var(--glow);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.3rem}
+.phase-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:#fff;margin-bottom:0.4rem}
+.phase-desc{font-size:0.76rem;color:var(--muted);line-height:1.8}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.8rem 1.4rem;text-align:center}
+.avatar{width:66px;height:66px;border-radius:50%;margin:0 auto 1rem;font-size:1.8rem;display:flex;align-items:center;justify-content:center;background:rgba(0,212,255,0.08);border:2px solid var(--border)}
+.member-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;color:#fff;margin-bottom:0.2rem}
+.member-role{font-size:0.65rem;color:var(--glow);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.6rem}
+.member-bio{font-size:0.72rem;color:var(--muted);line-height:1.7}
+.faq-list{margin-top:2rem;display:flex;flex-direction:column;gap:0.8rem}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.faq-q{padding:1.1rem 1.4rem;font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-q:hover{color:var(--glow)}
+.faq-arrow{color:var(--glow);font-size:1.1rem;transition:transform 0.3s}
+.faq-a{padding:0 1.4rem 1.1rem;font-size:0.76rem;color:var(--muted);line-height:1.9;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-arrow{transform:rotate(45deg)}
+.mint-box{background:linear-gradient(135deg,rgba(0,30,60,0.85),rgba(0,10,30,0.92));border:1px solid var(--border);border-radius:12px;padding:3rem;text-align:center;margin:2rem 0}
+.mint-bar-bg{width:100%;max-width:380px;height:6px;background:rgba(0,212,255,0.1);border-radius:3px;margin:0 auto 0.8rem}
+.mint-bar-fill{width:3%;height:100%;background:linear-gradient(90deg,var(--glow),var(--gold));border-radius:3px}
+.mint-nums{font-size:0.72rem;color:var(--muted);display:flex;justify-content:space-between;max-width:380px;margin:0 auto 1.5rem}
+.mint-price-big{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--gold);margin:1rem 0 0.3rem}
+.btn-mint-big{display:inline-block;margin-top:1.5rem;background:var(--glow);color:#030d1a;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;letter-spacing:2px;padding:1.1rem 3.5rem;border:none;border-radius:4px;cursor:pointer;transition:all 0.2s;box-shadow:0 0 40px rgba(0,212,255,0.25)}
+.btn-mint-big:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(0,212,255,0.45)}
+footer{border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;color:var(--muted);font-size:0.72rem}
+.logo-f{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--glow);margin-bottom:0.8rem}
+.footer-links{display:flex;gap:2rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:0.7rem;text-transform:uppercase;letter-spacing:1px}
+.footer-links a:hover{color:var(--glow)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">🐋 WHALES</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('collection')" id="nav-collection">Collection</a></li>
+    <li><a onclick="showPage('traits')" id="nav-traits">Traits</a></li>
+    <li><a onclick="showPage('roadmap')" id="nav-roadmap">Roadmap</a></li>
+    <li><a onclick="showPage('team')" id="nav-team">Team</a></li>
+    <li><a onclick="showPage('faq')" id="nav-faq">FAQ</a></li>
+    <li><a onclick="showPage('mint')" id="nav-mint" style="color:var(--glow)">Mint Now</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="ocean-bg"></div>
+    <div class="hero-tag">Solana NFT Collection</div>
+    <div class="whale-hero">🐋</div>
+    <h1>Whales<br><span>Collection</span></h1>
+    <p>1,000 hand-crafted Whales dominating the bull markets. 100 new NFTs drop every 50k of market cap. Own the ocean — earn forever.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">30</div><div class="stat-label">Genesis supply</div></div>
+      <div class="stat"><div class="stat-num">1,000</div><div class="stat-label">Final supply</div></div>
+      <div class="stat"><div class="stat-num">50K</div><div class="stat-label">Mcap per drop</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">1-of-1 pieces</div></div>
+    </div>
+    <div style="display:flex;gap:1rem;z-index:2;position:relative;flex-wrap:wrap;justify-content:center">
+      <button class="btn" onclick="showPage('mint')">MINT YOUR WHALE</button>
+      <button class="btn-outline" onclick="showPage('collection')">VIEW COLLECTION</button>
+    </div>
+    <div style="z-index:2;position:relative;margin-top:1rem;font-size:0.72rem;color:var(--muted)">Mint price: <span style="color:var(--gold)">0.5 SOL</span></div>
+  </div>
+  <div class="divider"></div>
+  <div class="section">
+    <div class="section-tag">Drop Mechanic</div>
+    <div class="section-title">100 Whales per 50k mcap</div>
+    <div class="section-sub">Every time the token crosses a new 50k milestone, 100 new Whales are released. The community pumps the mcap, the collection grows.</div>
+    <div class="mcap-banner">
+      <div class="mcap-title">🚀 MCAP DROP SCHEDULE</div>
+      <div class="mcap-desc">Hold $WHALE + NFT → earn protocol fees. Push the mcap → unlock new drops.</div>
+      <div class="mcap-steps">
+        <div class="mcap-step done"><div class="mcap-val">Genesis</div><div class="mcap-nft">30 NFTs</div><div class="mcap-status">✓ Live</div></div>
+        <div class="mcap-step current"><div class="mcap-val">50K</div><div class="mcap-nft">+100 NFTs</div><div class="mcap-status">⟳ Next drop</div></div>
+        <div class="mcap-step"><div class="mcap-val">100K</div><div class="mcap-nft">+100 NFTs</div></div>
+        <div class="mcap-step"><div class="mcap-val">150K</div><div class="mcap-nft">+100 NFTs</div></div>
+        <div class="mcap-step"><div class="mcap-val">200K</div><div class="mcap-nft">+100 NFTs</div></div>
+        <div class="mcap-step"><div class="mcap-val">250K+</div><div class="mcap-nft">...</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<div class="page" id="page-collection">
+  <div class="section" style="max-width:1200px">
+    <div class="section-tag">Genesis Drop — 30 NFTs</div>
+    <div class="section-title">The first Whales</div>
+    <div class="section-sub">30 genesis pieces, hand-crafted. Each one unique. The rarer, the deeper the ocean.</div>
+    <div class="nft-filters">
+      <button class="filter-btn active" onclick="filterNFT('all',this)">All (30)</button>
+      <button class="filter-btn" onclick="filterNFT('common',this)">Common</button>
+      <button class="filter-btn" onclick="filterNFT('rare',this)">Rare</button>
+      <button class="filter-btn" onclick="filterNFT('epic',this)">Epic</button>
+      <button class="filter-btn" onclick="filterNFT('legendary',this)">Legendary</button>
+    </div>
+    <div class="nft-grid" id="nft-grid"></div>
+  </div>
+</div>
+
+<!-- TRAITS -->
+<div class="page" id="page-traits">
+  <div class="section">
+    <div class="section-tag">Rarity & Traits</div>
+    <div class="section-title">7 trait categories</div>
+    <div class="section-sub">Each Whale is generated from a combination of hand-crafted traits. Four exclusive 1-of-1 ultra-rare pieces exist outside the system.</div>
+    <div class="traits-grid">
+      <div class="trait-card"><div class="trait-icon">🌊</div><div class="trait-name">Background</div><div class="trait-count">18 variants</div><div class="trait-bar"><div class="trait-fill" style="width:90%"></div></div></div>
+      <div class="trait-card"><div class="trait-icon">🐋</div><div class="trait-name">Body</div><div class="trait-count">24 variants</div><div class="trait-bar"><div class="trait-fill" style="width:75%"></div></div></div>
+      <div class="trait-card"><div class="trait-icon">👁️</div><div class="trait-name">Eyes</div><div class="trait-count">15 variants</div><div class="trait-bar"><div class="trait-fill" style="width:60%"></div></div></div>
+      <div class="trait-card"><div class="trait-icon">🎩</div><div class="trait-name">Headwear</div><div class="trait-count">20 variants</div><div class="trait-bar"><div class="trait-fill" style="width:40%"></div></div></div>
+      <div class="trait-card"><div class="trait-icon">💎</div><div class="trait-name">Accessories</div><div class="trait-count">22 variants</div><div class="trait-bar"><div class="trait-fill" style="width:30%"></div></div></div>
+      <div class="trait-card"><div class="trait-icon">🌙</div><div class="trait-name">Aura</div><div class="trait-count">8 variants</div><div class="trait-bar"><div class="trait-fill" style="width:15%"></div></div></div>
+      <div class="trait-card" style="border-color:rgba(240,192,64,0.4)"><div class="trait-icon">⭐</div><div class="trait-name">1-of-1</div><div class="trait-count">4 ultra-rares</div><div class="trait-bar"><div class="trait-fill" style="width:4%;background:var(--gold)"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="page" id="page-roadmap">
+  <div class="section">
+    <div class="section-tag">Roadmap</div>
+    <div class="section-title">The journey ahead</div>
+    <div class="roadmap">
+      <div class="phase"><div class="phase-dot done">1</div><div><div class="phase-label">Phase 1 — Genesis</div><div class="phase-title">Launch & Genesis Mint</div><div class="phase-desc">Token launch on pump.fun. 30 genesis Whales minted. Community building starts. $WHALE token distributed to early holders.</div></div></div>
+      <div class="phase"><div class="phase-dot active">2</div><div><div class="phase-label">Phase 2 — 50K Mcap</div><div class="phase-title">First Drop + Revenue Share</div><div class="phase-desc">100 new Whales drop at 50K mcap. Staking goes live. Hold NFT + $WHALE to earn protocol fees forever.</div></div></div>
+      <div class="phase"><div class="phase-dot upcoming">3</div><div><div class="phase-label">Phase 3 — 100K Mcap</div><div class="phase-title">Second Drop + DAO</div><div class="phase-desc">100 new Whales. On-chain governance launches. Holders vote on treasury, partnerships and future drops.</div></div></div>
+      <div class="phase"><div class="phase-dot upcoming">4</div><div><div class="phase-label">Phase 4 — 200K Mcap</div><div class="phase-title">Alpha Access</div><div class="phase-desc">Private trading signals, market analysis and alpha channels. Whale holders get the real bull market edge.</div></div></div>
+      <div class="phase"><div class="phase-dot upcoming">5</div><div><div class="phase-label">Phase 5 — 500K+ Mcap</div><div class="phase-title">Full Ecosystem</div><div class="phase-desc">Full 1,000 collection live. Partnerships with major Solana protocols. The biggest whale community in DeFi.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<div class="page" id="page-team">
+  <div class="section">
+    <div class="section-tag">Team</div>
+    <div class="section-title">Behind the ocean</div>
+    <div class="team-grid">
+      <div class="team-card"><div class="avatar">🐋</div><div class="member-name">BullMarley</div><div class="member-role">Founder & Trader</div><div class="member-bio">Scalper & analyst on crypto and indices. Creator of the Whales vision. Bridging trading alpha and Web3.</div></div>
+      <div class="team-card"><div class="avatar">🎨</div><div class="member-name">ArtDeep</div><div class="member-role">Lead Artist</div><div class="member-bio">Hand-crafted every trait. Obsessed with ocean aesthetics and generative rarity systems.</div></div>
+      <div class="team-card"><div class="avatar">⚙️</div><div class="member-name">SolDev</div><div class="member-role">Lead Developer</div><div class="member-bio">Solana smart contract architect. Built the staking protocol and revenue distribution system.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="page" id="page-faq">
+  <div class="section">
+    <div class="section-tag">FAQ</div>
+    <div class="section-title">Got questions?</div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is the Whales Collection? <span class="faq-arrow">+</span></div><div class="faq-a">1,000 unique NFTs on Solana. Starting with 30 genesis pieces, 100 new Whales drop every 50K mcap milestone. NFT + $WHALE token = protocol fee revenue forever.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How does the mcap drop mechanic work? <span class="faq-arrow">+</span></div><div class="faq-a">Every 50K of market cap crossed by $WHALE unlocks 100 new NFTs. The community holds and promotes the token — higher mcap means more Whales in the ocean.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How does revenue sharing work? <span class="faq-arrow">+</span></div><div class="faq-a">Hold a Whale NFT + $WHALE tokens simultaneously and earn a share of all protocol fees — permanently, as long as you hold both.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Which wallet do I need? <span class="faq-arrow">+</span></div><div class="faq-a">Any Solana wallet: Phantom, Solflare, or Backpack. Have at least 0.5 SOL for mint + ~0.01 SOL for fees.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What are the 1-of-1 pieces? <span class="faq-arrow">+</span></div><div class="faq-a">Four completely hand-crafted Whales outside the generative system — pure originals with elevated holder benefits and permanent whitelist on all future drops.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">When is the reveal? <span class="faq-arrow">+</span></div><div class="faq-a">Instant reveal. Your Whale's traits are visible immediately after minting. No waiting, no blind boxes.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MINT -->
+<div class="page" id="page-mint">
+  <div class="section">
+    <div class="section-tag">Mint</div>
+    <div class="section-title">Get your genesis Whale</div>
+    <div class="mint-box">
+      <div style="font-size:0.7rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem">Genesis Drop — 30 Whales only</div>
+      <div class="mint-bar-bg"><div class="mint-bar-fill"></div></div>
+      <div class="mint-nums"><span>0 minted</span><span>30 genesis total</span></div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem">Next drop unlocks at 50K mcap</div>
+      <div class="mint-price-big">0.5 SOL</div>
+      <div style="font-size:0.76rem;color:var(--muted)">per Whale — max 3 per wallet at genesis</div>
+      <button class="btn-mint-big">CONNECT WALLET & MINT</button>
+      <div style="margin-top:1.2rem;font-size:0.68rem;color:var(--muted)">Solana · Metaplex · Instant reveal · $WHALE airdrop included</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="logo-f">🐋 WHALES</div>
+  <div class="footer-links">
+    <a href="#">Twitter</a><a href="#">Discord</a><a href="#">Magic Eden</a><a href="#">Pump.fun</a><a href="#">Docs</a>
+  </div>
+  <div>© 2025 Whales Collection — Built on Solana</div>
+</footer>
+
+<script>
+const WHALES=[
+  {id:1,name:"Alpha Whale",rarity:"legendary",bgColor:"linear-gradient(135deg,#001a3a,#002855)",price:"2.5 SOL",traits:"Body: Cobalt King · Eyes: Dominant · Aura: Legendary"},
+  {id:2,name:"Deep Blue",rarity:"epic",bgColor:"linear-gradient(135deg,#0a0a2e,#1e3a8a)",price:"1.2 SOL",traits:"Body: Ocean Blue · Eyes: Ice · Hat: Top Hat"},
+  {id:3,name:"Golden Tide",rarity:"legendary",bgColor:"linear-gradient(135deg,#1a1200,#3d2800)",price:"3.0 SOL",traits:"Body: Gold Rush · Eyes: Fortune · Acc: Thunder"},
+  {id:4,name:"Mystic Depth",rarity:"epic",bgColor:"linear-gradient(135deg,#1a0030,#2d1060)",price:"1.0 SOL",traits:"Body: Violet Deep · Eyes: Mystic · Hat: Moon"},
+  {id:5,name:"Arctic Surge",rarity:"rare",bgColor:"linear-gradient(135deg,#001522,#002233)",price:"0.8 SOL",traits:"Body: Arctic White · Eyes: Frost · Hat: Summit"},
+  {id:6,name:"Ember Whale",rarity:"epic",bgColor:"linear-gradient(135deg,#1a0800,#3d1000)",price:"1.1 SOL",traits:"Body: Magma Red · Eyes: Inferno · Hat: Volcano"},
+  {id:7,name:"Tide Breaker",rarity:"rare",bgColor:"linear-gradient(135deg,#001a10,#002d1a)",price:"0.75 SOL",traits:"Body: Emerald · Eyes: Nature · Acc: Sprout"},
+  {id:8,name:"Neon Flash",rarity:"rare",bgColor:"linear-gradient(135deg,#0a001a,#001a2d)",price:"0.7 SOL",traits:"Body: Cyber Teal · Eyes: Electric · Hat: Signal"},
+  {id:9,name:"Shadow King",rarity:"rare",bgColor:"linear-gradient(135deg,#0a0a0a,#1a1a1a)",price:"0.8 SOL",traits:"Body: Obsidian · Eyes: Dark · Hat: Blade"},
+  {id:10,name:"Solar Flare",rarity:"rare",bgColor:"linear-gradient(135deg,#1a0a00,#2d1500)",price:"0.75 SOL",traits:"Body: Sunset Orange · Eyes: Solar · Hat: Sun"},
+  {id:11,name:"Coral Dream",rarity:"common",bgColor:"linear-gradient(135deg,#1a0010,#2d0020)",price:"0.5 SOL",traits:"Body: Coral Pink · Eyes: Blossom · Acc: Butterfly"},
+  {id:12,name:"Abyssal One",rarity:"legendary",bgColor:"linear-gradient(135deg,#000000,#0a0020)",price:"5.0 SOL",traits:"Body: Void · Eyes: Abyss · 1-of-1 ULTRA RARE"},
+  {id:13,name:"Storm Rider",rarity:"epic",bgColor:"linear-gradient(135deg,#050510,#0f0f30)",price:"1.0 SOL",traits:"Body: Indigo Storm · Eyes: Thunder · Hat: Lightning"},
+  {id:14,name:"Jade Current",rarity:"common",bgColor:"linear-gradient(135deg,#001a0a,#002d12)",price:"0.5 SOL",traits:"Body: Jade Green · Eyes: Leaf · Hat: Bamboo"},
+  {id:15,name:"Lava Beast",rarity:"epic",bgColor:"linear-gradient(135deg,#1a0500,#2d0800)",price:"1.3 SOL",traits:"Body: Lava · Eyes: Volcano · Acc: Skull"},
+  {id:16,name:"Pearl Mist",rarity:"common",bgColor:"linear-gradient(135deg,#0a1520,#142030)",price:"0.5 SOL",traits:"Body: Pearl White · Eyes: Mist · Aura: Cloud"},
+  {id:17,name:"Prism Wave",rarity:"rare",bgColor:"linear-gradient(135deg,#0a0a1a,#150a2d)",price:"0.8 SOL",traits:"Body: Prism Purple · Eyes: Rainbow · Acc: Diamond"},
+  {id:18,name:"Iron Tide",rarity:"common",bgColor:"linear-gradient(135deg,#0f0f0f,#1a1a1a)",price:"0.5 SOL",traits:"Body: Steel Gray · Eyes: Gear · Hat: Bolt"},
+  {id:19,name:"Void Sovereign",rarity:"legendary",bgColor:"linear-gradient(135deg,#030305,#08081a)",price:"4.0 SOL",traits:"Body: Dark Matter · Eyes: All-Seeing · 1-of-1"},
+  {id:20,name:"Dawn Breaker",rarity:"rare",bgColor:"linear-gradient(135deg,#0a0510,#1a0d00)",price:"0.8 SOL",traits:"Body: Dawn Gold · Eyes: Sunrise · Hat: Sun"},
+  {id:21,name:"Phantom Deep",rarity:"epic",bgColor:"linear-gradient(135deg,#080010,#120020)",price:"1.0 SOL",traits:"Body: Phantom Violet · Eyes: Ghost · Hat: Mask"},
+  {id:22,name:"Glacier",rarity:"common",bgColor:"linear-gradient(135deg,#001520,#001a28)",price:"0.5 SOL",traits:"Body: Ice Blue · Eyes: Frozen · Hat: Peak"},
+  {id:23,name:"Crimson Lord",rarity:"rare",bgColor:"linear-gradient(135deg,#150000,#250000)",price:"0.75 SOL",traits:"Body: Crimson · Eyes: Blood · Hat: Black Flag"},
+  {id:24,name:"Cosmic Drift",rarity:"epic",bgColor:"linear-gradient(135deg,#03000a,#0a0015)",price:"1.2 SOL",traits:"Body: Cosmic Indigo · Eyes: Galaxy · Acc: Planet"},
+  {id:25,name:"Sahara Wave",rarity:"common",bgColor:"linear-gradient(135deg,#150a00,#251000)",price:"0.5 SOL",traits:"Body: Desert Gold · Eyes: Cactus · Hat: Dune"},
+  {id:26,name:"Obsidian Fury",rarity:"rare",bgColor:"linear-gradient(135deg,#020202,#0a0a0a)",price:"0.8 SOL",traits:"Body: Black Matter · Eyes: Rage · Acc: Bomb"},
+  {id:27,name:"Aurora",rarity:"epic",bgColor:"linear-gradient(135deg,#000d10,#001015)",price:"1.1 SOL",traits:"Body: Aurora Teal · Eyes: Cosmos · Aura: Borealis"},
+  {id:28,name:"Tidal Force",rarity:"common",bgColor:"linear-gradient(135deg,#001020,#001828)",price:"0.5 SOL",traits:"Body: Ocean Blue · Eyes: Wave · Hat: Anchor"},
+  {id:29,name:"Eternal Flame",rarity:"rare",bgColor:"linear-gradient(135deg,#100500,#200a00)",price:"0.75 SOL",traits:"Body: Flame Orange · Eyes: Fire · Acc: Infinity"},
+  {id:30,name:"The Origin",rarity:"legendary",bgColor:"linear-gradient(135deg,#000000,#050505)",price:"10.0 SOL",traits:"Body: Pure White · 1-of-1 GENESIS ORIGIN"}
+];
+function getRarityColor(r){return r==='legendary'?'#f0c040':r==='epic'?'#c084fc':r==='rare'?'#00d4ff':'#7aa5c8'}
+function buildGrid(filter='all'){
+  const grid=document.getElementById('nft-grid');
+  const filtered=filter==='all'?WHALES:WHALES.filter(w=>w.rarity===filter);
+  grid.innerHTML=filtered.map(w=>`
+    <div class="nft-card ${w.rarity}">
+      <div class="nft-art" style="background:${w.bgColor}">
+        <span style="filter:drop-shadow(0 0 20px ${getRarityColor(w.rarity)})">🐋</span>
+        <span class="nft-rarity-badge badge-${w.rarity}">${w.rarity}</span>
+      </div>
+      <div class="nft-info">
+        <div class="nft-name">${w.name} #${String(w.id).padStart(3,'0')}</div>
+        <div class="nft-traits">${w.traits}</div>
+        <div class="nft-price"><span class="nft-sol">${w.price}</span><span class="nft-id">${w.rarity==='legendary'?'★ 1-of-1':''}</span></div>
+      </div>
+    </div>`).join('');
+}
+function filterNFT(f,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  buildGrid(f);
+}
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='collection') buildGrid();
+}
+function toggleFaq(el){el.parentElement.classList.toggle('open')}
+buildGrid();
+</script>
+</body>
+</html>
